@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>胃袋とお嬢様｜缶バッジ限定ミニコンテンツ</title>
+  <!-- Tailwind CSS の読み込み -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts（お嬢様らしい明朝体とポップな丸ゴシック） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* カスタムフォント・テーマ定義 */
+    :root {
+      --bg-cream: #fdf8f2;
+      --wine-red: #7a1c33;
+      --wine-dark: #4a0e1d;
+      --gold-accent: #c59b27;
+      --gold-light: #f3e5ab;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#e8dcc8 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #3a2328;
+    }
+
+    .font-ojousama {
+      font-family: 'Shippori Mincho', serif;
+    }
+
+    /* クラシカルなゴールド二重枠フレーム */
+    .ojousama-card {
+      background: #ffffff;
+      border: 2px solid var(--gold-accent);
+      box-shadow: 0 10px 25px -5px rgba(122, 28, 51, 0.15), inset 0 0 0 4px #ffffff, inset 0 0 0 5px var(--gold-light);
+      border-radius: 20px;
+    }
+
+    /* 胃袋くんのアニメーション群 */
+    /* ステージ1: ご機嫌に弾む */
+    @keyframes bounceHappy {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50% { transform: translateY(-8px) scale(0.97, 1.03); }
+    }
+    .anim-stage-1 {
+      animation: bounceHappy 1.8s ease-in-out infinite;
+    }
+
+    /* ステージ2: 満腹でゆったり揺れる */
+    @keyframes swayFull {
+      0%, 100% { transform: rotate(-2deg) scale(1.06, 0.96); }
+      50% { transform: rotate(2deg) scale(1.08, 0.94); }
+    }
+    .anim-stage-2 {
+      animation: swayFull 2.6s ease-in-out infinite;
+    }
+
+    /* ステージ3: 食べ過ぎで小刻みに震える */
+    @keyframes shiverPinch {
+      0%, 100% { transform: translateX(0) scale(1.13, 0.90); }
+      25% { transform: translateX(-3px) rotate(-1.5deg) scale(1.14, 0.89); }
+      75% { transform: translateX(3px) rotate(1.5deg) scale(1.14, 0.89); }
+    }
+    .anim-stage-3 {
+      animation: shiverPinch 0.35s linear infinite;
+    }
+
+    /* ステージ4: 限界突破で激しく悶絶する */
+    @keyframes panicBurst {
+      0%, 100% { transform: translate(0, 0) scale(1.22, 0.84); }
+      20% { transform: translate(-5px, -3px) rotate(-3deg) scale(1.25, 0.82); }
+      40% { transform: translate(5px, 2px) rotate(3deg) scale(1.20, 0.86); }
+      60% { transform: translate(-4px, 3px) rotate(-2deg) scale(1.26, 0.81); }
+      80% { transform: translate(4px, -2px) rotate(2deg) scale(1.21, 0.85); }
+    }
+    .anim-stage-4 {
+      animation: panicBurst 0.18s linear infinite;
+    }
+
+    /* ステージ5: 昇天・幽体離脱レベル */
+    @keyframes ascendGhost {
+      0%, 100% { transform: translateY(0) scale(1.30, 0.78) rotate(-2deg); filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.8)); }
+      50% { transform: translateY(-14px) scale(1.26, 0.82) rotate(2deg); filter: drop-shadow(0 0 22px rgba(167, 139, 250, 0.95)); }
+    }
+    .anim-stage-5 {
+      animation: ascendGhost 1.4s ease-in-out infinite;
+    }
+
+    /* 食材カードの選択時エフェクト */
+    .food-item {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .food-item.selected {
+      background-color: #fff5f7;
+      border-color: var(--wine-red);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(122, 28, 51, 0.18);
+    }
+
+    /* ゲージの滑らかな伸縮 */
+    .gauge-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease;
+    }
+
+    /* フェードイン切り替え */
+    .fade-in {
+      animation: fadeIn 0.45s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-6 px-4">
+
+  <!-- メインコンテナ（スマホ縦長カードレイアウト） -->
+  <main class="w-full max-w-md mx-auto">
+
+    <!-- ヘッダーバナー -->
+    <header class="text-center mb-5">
+      <div class="inline-block px-3 py-1 rounded-full bg-[#7a1c33] text-[#f3e5ab] text-xs font-bold tracking-widest mb-2 shadow-sm">
+        ★ 缶バッジ購入者限定コンテンツ ★
+      </div>
+      <h1 class="font-ojousama text-2xl sm:text-3xl font-extrabold text-[#4a0e1d] tracking-wider">
+        胃袋とお嬢様
+      </h1>
+      <p class="text-xs text-[#7a1c33] font-bold mt-1">
+        〜 あなたの缶バッジの中身、胃袋くんが消化いたしますわ！ 〜
+      </p>
+    </header>
+
+    <!-- ==========================================
+         画面1：食材選択ビュー
+         ========================================== -->
+    <section id="select-view" class="ojousama-card p-5 fade-in">
+      <!-- お嬢様の案内吹き出し -->
+      <div class="bg-[#fdf8f2] border border-[#e6d5b8] rounded-2xl p-3.5 mb-4 relative">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="inline-block px-2 py-0.5 bg-[#c59b27] text-white text-[11px] font-bold rounded-full">お嬢様</span>
+          <span class="text-xs font-bold text-[#7a1c33]">本日のメニューをお選びなさい！</span>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#3a2328]">
+          あなたが缶バッジに詰めた食材を<strong class="text-[#7a1c33] underline">すきなだけ胃袋に詰めて</strong>くださいまし！1つだけでも全部盛りでも、わたくしの胃袋くんが責任をもって味わいますわよ！
+        </p>
+      </div>
+
+      <!-- 選択数カウンター＆一括操作ボタン -->
+      <div class="flex items-center justify-between mb-3 px-1">
+        <span class="text-xs font-bold text-[#5c3a42]">
+          入れた食材の数：<span id="selected-count" class="text-base font-black text-[#7a1c33]">0</span> 個
+        </span>
+        <div class="flex items-center gap-1">
+          <button type="button" id="select-all-btn" class="text-xs font-bold text-[#7a1c33] underline hover:opacity-75 py-1 px-2">
+            全部詰める！
+          </button>
+          <span class="text-gray-300">|</span>
+          <button type="button" id="clear-btn" class="text-xs text-gray-500 underline hover:text-[#7a1c33] py-1 px-2">
+            リセット
+          </button>
+        </div>
+      </div>
+
+      <!-- 食材グリッドリスト（JSで自動生成） -->
+      <div id="food-grid" class="grid grid-cols-2 gap-2.5 mb-5">
+        <!-- JSでここに食材ボタンが挿入されます -->
+      </div>
+
+      <!-- 決定ボタン -->
+      <button type="button" id="submit-btn" disabled
+        class="w-full py-3.5 px-6 rounded-full font-ojousama font-extrabold text-base sm:text-lg tracking-wider text-white bg-gradient-to-r from-[#7a1c33] to-[#a12543] shadow-lg disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 transition-all flex items-center justify-center gap-2">
+        <span>🍽️ 胃袋に詰める！（結果を見る）</span>
+      </button>
+      <p class="text-[11px] text-center text-gray-500 mt-2">
+        ※食材によって胃袋くんへのダメージが異なりますわ…！
+      </p>
+    </section>
+
+    <!-- ==========================================
+         画面2：胃袋くんのリアクション結果ビュー
+         ========================================== -->
+    <section id="result-view" class="hidden ojousama-card p-5 fade-in">
+      
+      <!-- ステージバッジ -->
+      <div class="text-center mb-2">
+        <span id="stage-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-black tracking-wider bg-pink-100 text-[#7a1c33]">
+          STAGE 1：優雅なティータイム
+        </span>
+      </div>
+
+      <!-- 胃袋くんビジュアルエリア（SVGイラスト表現・後から画像差し替えも可） -->
+      <div id="ibukuro-stage-bg" class="relative w-full h-56 rounded-2xl bg-gradient-to-b from-[#fff5f7] to-[#ffe4ea] border border-[#f3d1d8] flex flex-col items-center justify-center overflow-hidden mb-4 transition-colors duration-500">
+        
+        <!-- 背景の集中線や汗エフェクト -->
+        <div id="effect-layer" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
+
+        <!-- 胃袋くん SVGキャラクター（ポイントに応じて色・膨らみ・表情が変化） -->
+        <div id="ibukuro-wrapper" class="anim-stage-1 transition-all duration-500">
+          <svg id="ibukuro-svg" width="160" height="160" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- 胃袋ボディ（そら豆・胃袋フォルム） -->
+            <path id="stomach-body"
+              d="M 65,35 C 65,20 88,20 88,35 C 88,52 105,55 125,52 C 165,46 185,82 175,122 C 165,162 115,178 72,162 C 35,148 25,112 45,88 C 58,72 65,58 65,35 Z"
+              fill="#ff9eb5" stroke="#5a1e2b" stroke-width="5" stroke-linejoin="round"/>
+            
+            <!-- ハイライト（ツヤ） -->
+            <path d="M 135,68 C 152,72 160,88 158,104" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+
+            <!-- ほっぺた -->
+            <ellipse id="cheek-left" cx="76" cy="116" rx="10" ry="6" fill="#ff5c8a" opacity="0.6"/>
+            <ellipse id="cheek-right" cx="136" cy="116" rx="10" ry="6" fill="#ff5c8a" opacity="0.6"/>
+
+            <!-- 表情パーツグループ（JSでステージごとに書き換え） -->
+            <g id="ibukuro-face">
+              <!-- デフォルト：ご機嫌な目と口 -->
+              <path d="M 80,100 Q 86,92 92,100" fill="none" stroke="#3a121b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 120,100 Q 126,92 132,100" fill="none" stroke="#3a121b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 98,114 Q 106,125 114,114 Z" fill="#d9385a" stroke="#3a121b" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+
+            <!-- 汗・湯気エフェクト（ピンチ時に表示） -->
+            <g id="sweat-drops" class="hidden">
+              <path d="M 42,75 Q 35,88 42,92 Q 49,88 42,75 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+              <path d="M 168,62 Q 162,74 168,78 Q 174,74 168,62 Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 状態ラベル -->
+        <div id="ibukuro-status-text" class="mt-1 px-3 py-0.5 rounded-full bg-white/90 text-xs font-black text-[#7a1c33] shadow-sm">
+          余裕しゃくしゃく♪
+        </div>
+      </div>
+
+      <!-- 胃もたれゲージ（重さポイントメーター） -->
+      <div class="mb-4 bg-[#fdf8f2] p-3 rounded-xl border border-[#e6d5b8]">
+        <div class="flex justify-between items-end mb-1">
+          <span class="text-xs font-bold text-[#5c3a42]">胃もたれ度（重さレベル）</span>
+          <span class="text-sm font-black text-[#7a1c33]">
+            合計 <span id="total-point-display" class="text-lg">0</span> pt
+          </span>
+        </div>
+        <div class="w-full h-3.5 bg-gray-200 rounded-full overflow-hidden p-0.5">
+          <div id="gauge-bar" class="gauge-fill h-full rounded-full bg-emerald-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- お嬢様と胃袋くんの掛け合いセリフ -->
+      <div class="space-y-2.5 mb-4">
+        <!-- お嬢様のセリフ -->
+        <div class="bg-[#fff9eb] border-l-4 border-[#c59b27] p-3 rounded-r-xl">
+          <div class="text-[11px] font-bold text-[#9a7414] mb-0.5">🌹 お嬢様</div>
+          <p id="ojousama-line" class="font-ojousama text-sm font-bold text-[#3a2328] leading-relaxed">
+            「まだまだ入りますわ〜！優雅なティータイムですわね♪」
+          </p>
+        </div>
+
+        <!-- 胃袋くんのセリフ -->
+        <div class="bg-[#fff0f3] border-l-4 border-[#7a1c33] p-3 rounded-r-xl">
+          <div class="text-[11px] font-bold text-[#7a1c33] mb-0.5">🫧 胃袋くん</div>
+          <p id="ibukuro-line" class="text-sm font-bold text-[#3a2328] leading-relaxed">
+            「お嬢様、最高のおもてなしですぞ！消化もバッチリです！」
+          </p>
+        </div>
+      </div>
+
+      <!-- 今回詰めた食材の内訳（ネタばらし） -->
+      <div class="mb-5">
+        <div class="text-xs font-bold text-gray-500 mb-1.5">今回胃袋に詰めた食材（重さ内訳）：</div>
+        <div id="selected-summary" class="flex flex-wrap gap-1.5">
+          <!-- JSでタグを生成 -->
+        </div>
+      </div>
+
+      <!-- アクションボタン群 -->
+      <div class="space-y-2.5">
+        <!-- X（旧Twitter）シェアボタン -->
+        <a id="share-x-btn" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-full bg-[#1d1f23] hover:bg-black text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-transform active:scale-95">
+          <span>𝕏</span>
+          <span>#胃袋とお嬢様 で結果をポストする</span>
+        </a>
+
+        <!-- もう一度選ぶボタン -->
+        <button type="button" id="retry-btn"
+          class="w-full py-3 px-4 rounded-full bg-white border-2 border-[#7a1c33] text-[#7a1c33] hover:bg-[#fff5f7] font-bold text-sm transition-transform active:scale-95">
+          ↻ もう一度食材を詰め直す
+        </button>
+      </div>
+
+    </section>
+
+    <!-- フッター -->
+    <footer class="text-center mt-6 text-[11px] text-[#7a5c63]">
+      <p>© 胃袋とお嬢様 製作委員会 / 缶バッジ購入者特典</p>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================================
+       JavaScript ロジック＆カスタマイズ用データ設定
+       ※制作者の方はここを書き換えるだけで食材・ポイント・セリフを自由に変更できます！
+       ========================================================================= -->
+  <script>
+    /**
+     * 【設定1】食材データ一覧（個数制限なし・全部選択も可能なバランス設計）
+     * - id: 重複しない英数字
+     * - name: 画面に表示する食材名
+     * - emoji: アイコン絵文字
+     * - tag: サブ説明
+     * - point: 隠し「胃もたれポイント」（たくさん選ぶと自然に高ポイントになります）
+     */
+    const FOOD_ITEMS = [
+      { id: 'salad', name: '朝摘み有機サラダ', emoji: '🥗', tag: 'さっぱりヘルシー', point: 1 },
+      { id: 'onigiri', name: '塩むすびおにぎり', emoji: '🍙', tag: '素朴な味わい', point: 2 },
+      { id: 'macaron', name: '宝石マカロン', emoji: '🧁', tag: 'お嬢様のティータイム', point: 3 },
+      { id: 'ramen', name: '醤油ラーメン', emoji: '🍜', tag: '定番の麺類', point: 4 },
+      { id: 'steak', name: '特上サーロインステーキ', emoji: '🥩', tag: 'ジューシー肉料理', point: 5 },
+      { id: 'parfait', name: '特大フルーツパフェ', emoji: '🍨', tag: '別腹の甘い誘惑', point: 5 },
+      { id: 'curry', name: '激辛スパイスカレー', emoji: '🍛', tag: '胃壁に刺激！', point: 6 },
+      { id: 'karaage', name: 'メガ盛り唐揚げ', emoji: '🍗', tag: '背徳の揚げ物', point: 7 },
+      { id: 'seabura', name: '深夜の背脂マシマシ麺', emoji: '🍲', tag: '超ヘビー級', point: 8 },
+      { id: 'yaminabe', name: '謎の闇鍋', emoji: '🫕', tag: '危険物注意！！', point: 10 }
+    ];
+
+    /**
+     * 【設定2】合計ポイントに応じた胃袋くんのリアクション設定（5段階）
+     * - maxPoint: この数値以下ならこのステージが選ばれます
+     */
+    const REACTION_STAGES = [
+      {
+        stage: 1,
+        maxPoint: 6,
+        badge: 'STAGE 1：優雅なティータイム',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        bgClass: 'from-[#fff5f7] to-[#ffe4ea]',
+        animClass: 'anim-stage-1',
+        bodyColor: '#ff9eb5', // 綺麗なピンク色
+        cheekOpacity: '0.6',
+        showSweat: false,
+        statusText: '余裕しゃくしゃく♪',
+        gaugeColor: '#10b981', // 緑
+        ojousamaLine: '「まあ、なんてお上品な量ですこと！まだまだ余裕ですわね♪」',
+        ibukuroLine: '「お嬢様、最高のおもてなしですぞ！消化もバッチリであります！」',
+        faceSvg: `
+          <path d="M 80,100 Q 86,92 92,100" fill="none" stroke="#3a121b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 120,100 Q 126,92 132,100" fill="none" stroke="#3a121b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 98,114 Q 106,125 114,114 Z" fill="#d9385a" stroke="#3a121b" stroke-width="3" stroke-linejoin="round"/>
+        `
+      },
+      {
+        stage: 2,
+        maxPoint: 15,
+        badge: 'STAGE 2：しあわせ満腹モード',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        bgClass: 'from-[#fffbeb] to-[#fef3c7]',
+        animClass: 'anim-stage-2',
+        bodyColor: '#ffd166', // 少し黄色みがかった満腹カラー
+        cheekOpacity: '0.8',
+        showSweat: false,
+        statusText: 'ふぅ〜、満足満腹！',
+        gaugeColor: '#f59e0b', // 黄色
+        ojousamaLine: '「ふぅ…なかなか食べごたえがありましたわね。少しドレスの腰回りが…」',
+        ibukuroLine: '「げふっ！お嬢様、いい感じに膨れてきましたぞ〜！ちょっと眠くなってきました…」',
+        faceSvg: `
+          <line x1="78" y1="100" x2="94" y2="100" stroke="#3a121b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="118" y1="100" x2="134" y2="100" stroke="#3a121b" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="106" cy="116" rx="7" ry="5" fill="#d9385a" stroke="#3a121b" stroke-width="3"/>
+        `
+      },
+      {
+        stage: 3,
+        maxPoint: 27,
+        badge: 'STAGE 3：ムカムカ限界寸前！',
+        badgeClass: 'bg-purple-100 text-purple-900',
+        bgClass: 'from-[#f3e8ff] to-[#e9d5ff]',
+        animClass: 'anim-stage-3',
+        bodyColor: '#b8a2d8', // 青紫色
+        cheekOpacity: '0.2',
+        showSweat: true,
+        statusText: 'うぷっ…消化が追いつかない…',
+        gaugeColor: '#8b5cf6', // 紫
+        ojousamaLine: '「お、お嬢様…いえわたくし、少し詰め込みすぎましたわ…！胸が苦しいですの…！」',
+        ibukuroLine: '「ぐぬぬぬ…っ！お嬢様、重すぎますぞー！胃液がフル稼働でも追いつきません！！」',
+        faceSvg: `
+          <path d="M 78,95 L 92,102 L 78,107" fill="none" stroke="#3a121b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 134,95 L 120,102 L 134,107" fill="none" stroke="#3a121b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 92,118 Q 99,112 106,118 T 120,118" fill="none" stroke="#3a121b" stroke-width="3.5" stroke-linecap="round"/>
+        `
+      },
+      {
+        stage: 4,
+        maxPoint: 40,
+        badge: 'STAGE 4：大爆発寸前・悶絶警報！！',
+        badgeClass: 'bg-blue-900 text-white',
+        bgClass: 'from-[#dbeafe] to-[#bfdbfe]',
+        animClass: 'anim-stage-4',
+        bodyColor: '#7ea6e0', // 真っ青な顔色
+        cheekOpacity: '0',
+        showSweat: true,
+        statusText: 'ぎゃあああ！破裂寸前！！',
+        gaugeColor: '#ef4444', // 赤（危険）
+        ojousamaLine: '「ひぃぃぃっ！！誰か！誰か今すぐ胃薬と太田胃散を持ってまいれーーっ！！」',
+        ibukuroLine: '「ぎゃああああ！！パンパンですぞお嬢様ーー！！もう1ミリも入りませんぞぉぉ！！」',
+        faceSvg: `
+          <circle cx="85" cy="100" r="8" fill="#ffffff" stroke="#3a121b" stroke-width="3"/>
+          <circle cx="127" cy="100" r="8" fill="#ffffff" stroke="#3a121b" stroke-width="3"/>
+          <ellipse cx="106" cy="122" rx="14" ry="11" fill="#4c1d95" stroke="#3a121b" stroke-width="3.5"/>
+          <path d="M 96,120 Q 106,115 116,120" fill="none" stroke="#ffffff" stroke-width="2"/>
+        `
+      },
+      {
+        stage: 5,
+        maxPoint: 9999,
+        badge: 'STAGE 5：完全キャパオーバー・昇天！！',
+        badgeClass: 'bg-indigo-950 text-cyan-300 border border-cyan-400',
+        bgClass: 'from-[#1e1b4b] to-[#312e81]',
+        animClass: 'anim-stage-5',
+        bodyColor: '#bae6fd', // 幽体離脱の透き通る水色
+        cheekOpacity: '0',
+        showSweat: true,
+        statusText: 'ﾁｰﾝ…魂が抜けました…',
+        gaugeColor: '#ec4899', // 限界突破ピンク
+        ojousamaLine: '「あ…あれ？わたくしの胃袋くんが天井へ昇っていきますわ……お戻りなさいましーーっ！！」',
+        ibukuroLine: '「お嬢様…お世話になりました…胃袋くん、ただいま天国へ旅立ちますぞ……（ﾁｰﾝ）」',
+        faceSvg: `
+          <line x1="78" y1="94" x2="92" y2="106" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="92" y1="94" x2="78" y2="106" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="120" y1="94" x2="134" y2="106" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="134" y1="94" x2="120" y2="106" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 94,122 Q 106,114 118,122" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="106" cy="42" rx="22" ry="6" fill="none" stroke="#fde047" stroke-width="3.5"/>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 以下、アプリの動作制御プログラム
+    // =========================================================================
+
+    // 選択された食材IDを保持する配列
+    let selectedIds = [];
+
+    // DOM要素の取得
+    const selectView = document.getElementById('select-view');
+    const resultView = document.getElementById('result-view');
+    const foodGrid = document.getElementById('food-grid');
+    const selectedCountEl = document.getElementById('selected-count');
+    const submitBtn = document.getElementById('submit-btn');
+    const selectAllBtn = document.getElementById('select-all-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const retryBtn = document.getElementById('retry-btn');
+
+    /**
+     * 初期化処理：食材カードを画面に並べる
+     */
+    function initApp() {
+      foodGrid.innerHTML = '';
+
+      FOOD_ITEMS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.id = item.id;
+        btn.className = 'food-item relative flex flex-col items-center p-3 rounded-2xl border-2 border-[#e6d5b8] bg-white text-center cursor-pointer select-none';
+        
+        btn.innerHTML = `
+          <span class="check-badge hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-[#7a1c33] text-white text-xs font-bold flex items-center justify-center">✓</span>
+          <span class="text-3xl mb-1" role="img" aria-label="${item.name}">${item.emoji}</span>
+          <span class="text-xs sm:text-sm font-extrabold text-[#3a2328] leading-tight">${item.name}</span>
+          <span class="text-[10px] text-gray-500 mt-0.5">${item.tag}</span>
+        `;
+
+        btn.addEventListener('click', () => toggleFoodSelection(item.id));
+        foodGrid.appendChild(btn);
+      });
+    }
+
+    /**
+     * 食材の選択・解除を切り替える（個数制限なし）
+     */
+    function toggleFoodSelection(id) {
+      const index = selectedIds.indexOf(id);
+
+      if (index > -1) {
+        // すでに選択済みなら解除
+        selectedIds.splice(index, 1);
+      } else {
+        // 制限なしで追加
+        selectedIds.push(id);
+      }
+
+      updateSelectionUI();
+    }
+
+    /**
+     * 選択状態のUI更新
+     */
+    function updateSelectionUI() {
+      selectedCountEl.textContent = selectedIds.length;
+      submitBtn.disabled = selectedIds.length === 0;
+
+      // 各カードの見た目を更新
+      const cards = foodGrid.querySelectorAll('.food-item');
+      cards.forEach(card => {
+        const id = card.dataset.id;
+        const badge = card.querySelector('.check-badge');
+        if (selectedIds.includes(id)) {
+          card.classList.add('selected');
+          badge.classList.remove('hidden');
+        } else {
+          card.classList.remove('selected');
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    /**
+     * 結果画面を計算して表示する
+     */
+    function showResult() {
+      // 選ばれた食材オブジェクトを取得
+      const chosenFoods = selectedIds.map(id => FOOD_ITEMS.find(item => item.id === id));
+
+      // 合計ポイント計算（最低0ptに補正）
+      const rawTotal = chosenFoods.reduce((sum, item) => sum + item.point, 0);
+      const totalPoint = Math.max(0, rawTotal);
+
+      // 全食材の最大合計ポイントを計算（ゲージの100%基準）
+      const maxPossiblePoint = FOOD_ITEMS.reduce((sum, item) => sum + Math.max(0, item.point), 0);
+
+      // 該当するリアクションステージを判定
+      const currentStage = REACTION_STAGES.find(s => totalPoint <= s.maxPoint) || REACTION_STAGES[REACTION_STAGES.length - 1];
+
+      // 画面要素の更新
+      const stageBadge = document.getElementById('stage-badge');
+      stageBadge.textContent = currentStage.badge;
+      stageBadge.className = `inline-block px-3.5 py-1 rounded-full text-xs font-black tracking-wider ${currentStage.badgeClass}`;
+
+      // 背景グラデーション更新
+      const stageBg = document.getElementById('ibukuro-stage-bg');
+      stageBg.className = `relative w-full h-56 rounded-2xl bg-gradient-to-b ${currentStage.bgClass} border border-[#f3d1d8] flex flex-col items-center justify-center overflow-hidden mb-4 transition-colors duration-500`;
+
+      // 胃袋くんのアニメーション・色・表情更新
+      const wrapper = document.getElementById('ibukuro-wrapper');
+      wrapper.className = `${currentStage.animClass} transition-all duration-500`;
+
+      document.getElementById('stomach-body').setAttribute('fill', currentStage.bodyColor);
+      document.getElementById('cheek-left').setAttribute('opacity', currentStage.cheekOpacity);
+      document.getElementById('cheek-right').setAttribute('opacity', currentStage.cheekOpacity);
+      document.getElementById('ibukuro-face').innerHTML = currentStage.faceSvg;
+      document.getElementById('ibukuro-status-text').textContent = currentStage.statusText;
+
+      const sweatDrops = document.getElementById('sweat-drops');
+      if (currentStage.showSweat) {
+        sweatDrops.classList.remove('hidden');
+      } else {
+        sweatDrops.classList.add('hidden');
+      }
+
+      // セリフ更新
+      document.getElementById('ojousama-line').textContent = currentStage.ojousamaLine;
+      document.getElementById('ibukuro-line').textContent = currentStage.ibukuroLine;
+
+      // ポイント数値とゲージ更新（全種類合計を100%基準でパーセント計算）
+      document.getElementById('total-point-display').textContent = totalPoint;
+      const gaugeBar = document.getElementById('gauge-bar');
+      const percent = Math.min(100, Math.round((totalPoint / maxPossiblePoint) * 100));
+      gaugeBar.style.backgroundColor = currentStage.gaugeColor;
+      // アニメーションさせるため少し遅延させて幅をセット
+      gaugeBar.style.width = '0%';
+      setTimeout(() => {
+        gaugeBar.style.width = `${percent}%`;
+      }, 100);
+
+      // 詰めた食材の内訳タグを生成
+      const summaryEl = document.getElementById('selected-summary');
+      summaryEl.innerHTML = '';
+      chosenFoods.forEach(food => {
+        const sign = food.point > 0 ? `+${food.point}` : `${food.point}`;
+        const tag = document.createElement('span');
+        tag.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#fdf8f2] border border-[#e6d5b8] text-xs font-bold text-[#3a2328]';
+        tag.innerHTML = `${food.emoji} ${food.name} <span class="text-[#7a1c33]">(${sign}pt)</span>`;
+        summaryEl.appendChild(tag);
+      });
+
+      // X（Twitter）シェア用URLの生成
+      const foodNames = chosenFoods.length === FOOD_ITEMS.length
+        ? `全${FOOD_ITEMS.length}種類コンプリート盛り`
+        : chosenFoods.map(f => f.emoji + f.name).join('・');
+      const shareText = `【胃袋とお嬢様 缶バッジ特典】\n胃袋くんに「${foodNames}」（計${chosenFoods.length}品）を詰めた結果…\n\n▶ ${currentStage.badge}（胃もたれ度：${totalPoint}pt）\n${currentStage.ibukuroLine}\n\n#胃袋とお嬢様`;
+      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+      document.getElementById('share-x-btn').href = shareUrl;
+
+      // 画面切り替え（選択画面 → 結果画面）
+      selectView.classList.add('hidden');
+      resultView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 最初の画面に戻る
+     */
+    function resetToSelect() {
+      resultView.classList.add('hidden');
+      selectView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // イベントリスナー登録
+    submitBtn.addEventListener('click', showResult);
+    selectAllBtn.addEventListener('click', () => {
+      selectedIds = FOOD_ITEMS.map(item => item.id);
+      updateSelectionUI();
+    });
+    clearBtn.addEventListener('click', () => {
+      selectedIds = [];
+      updateSelectionUI();
+    });
+    retryBtn.addEventListener('click', resetToSelect);
+
+    // アプリ起動
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

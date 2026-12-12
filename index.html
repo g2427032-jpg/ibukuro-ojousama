@@ -3,250 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>オリジナルアニメ『胃袋とお嬢様』公式サイト＆満腹胃袋くんバッジ連動診断</title>
+  <title>満腹胃袋くんバッジ 連動診断</title>
   <style>
-    :root {
-      --primary: #ff6b8b;
-      --primary-dark: #e04f6f;
-      --secondary: #ffbe0b;
-      --bg-cream: #fff9f5;
-      --text-main: #3d2c2e;
-      --card-bg: #ffffff;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--text-main);
+      background-color: #fff6f8;
+      color: #3d2c2e;
       line-height: 1.6;
+      padding: 20px 14px 50px;
     }
 
-    /* ナビゲーションバー */
-    nav {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(6px);
-      border-bottom: 2px solid #ffd6e0;
-      padding: 12px 16px;
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
     }
 
-    nav a {
-      text-decoration: none;
-      color: var(--primary-dark);
-      font-weight: bold;
-      font-size: 0.9rem;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: #fff0f4;
-      transition: 0.2s;
-    }
-
-    nav a:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* ヒーローヘッダー */
     header {
-      background: linear-gradient(135deg, #ff8fab 0%, #ffb3c6 100%);
-      color: #fff;
       text-align: center;
-      padding: 50px 20px 40px;
-      border-bottom: 5px solid var(--secondary);
+      margin-bottom: 24px;
     }
 
     .badge-tag {
       display: inline-block;
-      background: var(--secondary);
-      color: var(--text-main);
+      background: #ffbe0b;
+      color: #3d2c2e;
       font-weight: bold;
       font-size: 0.85rem;
       padding: 4px 14px;
       border-radius: 20px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
-    header h1 {
-      font-size: 2rem;
-      text-shadow: 2px 2px 0px rgba(180, 40, 70, 0.3);
-      margin-bottom: 10px;
+    h1 {
+      font-size: 1.7rem;
+      color: #e04f6f;
     }
 
-    header p {
-      font-size: 1rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* 共通コンテナ */
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 36px 16px;
-    }
-
-    section {
-      margin-bottom: 56px;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 1.5rem;
-      color: var(--primary-dark);
-      margin-bottom: 24px;
-      position: relative;
-    }
-
-    .section-title::after {
-      content: "";
-      display: block;
-      width: 60px;
-      height: 4px;
-      background: var(--secondary);
-      margin: 8px auto 0;
-      border-radius: 2px;
-    }
-
-    /* YouTube動画枠 */
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      border: 4px solid #fff;
-      background: #000;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .video-caption {
-      text-align: center;
-      font-size: 0.9rem;
+    .subtitle {
+      font-size: 0.92rem;
       color: #665;
-      margin-top: 10px;
+      margin-top: 6px;
     }
 
-    /* キャラクター紹介 */
-    .char-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .char-card {
-      background: var(--card-bg);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 6px 16px rgba(255, 107, 139, 0.12);
-      border: 2px solid #ffe0e8;
-      text-align: center;
-    }
-
-    .char-avatar {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #fff0f4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.5rem;
-      border: 3px dashed var(--primary);
-    }
-
-    .char-name {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    .char-role {
-      font-size: 0.85rem;
-      color: #887;
-      margin-bottom: 12px;
-    }
-
-    .char-quote {
-      background: #fff8e7;
-      border-left: 4px solid var(--secondary);
-      padding: 8px 12px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-      text-align: left;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .char-desc {
-      font-size: 0.9rem;
-      text-align: left;
-    }
-
-    /* 満腹胃袋くんバッジ連動ミニゲームエリア */
-    .game-box {
-      background: var(--card-bg);
+    /* 胃袋くんステージ（常時表示） */
+    .stomach-stage {
+      background: #ffffff;
+      border: 3px solid #ff6b8b;
       border-radius: 22px;
-      padding: 28px 20px;
-      box-shadow: 0 10px 25px rgba(255, 107, 139, 0.18);
-      border: 3px solid var(--primary);
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(255, 107, 139, 0.15);
+      margin-bottom: 22px;
     }
 
-    .goods-badge {
+    .stomach-visual {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 8px;
+      transition: transform 0.25s ease;
+    }
+
+    .stage-label {
       display: inline-block;
-      background: #fff0f4;
-      color: var(--primary-dark);
-      border: 2px solid var(--primary);
+      background: #e04f6f;
+      color: #fff;
+      font-size: 0.85rem;
       font-weight: bold;
-      font-size: 0.9rem;
       padding: 4px 14px;
       border-radius: 20px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
-    .game-intro {
-      text-align: center;
-      margin-bottom: 20px;
+    .stage-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .stage-dialogue {
+      background: #fff9fb;
+      border: 2px solid #ffd1dc;
+      border-radius: 14px;
+      padding: 12px 14px;
       font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .status-bar {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #e04f6f;
+    }
+
+    /* 食べ物選択エリア */
+    .menu-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 16px;
+      border: 2px solid #ffd6e0;
+    }
+
+    .menu-heading {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
     }
 
     .food-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .food-btn {
       background: #fff5f7;
       border: 2px solid #ffd1dc;
       border-radius: 14px;
-      padding: 12px 8px;
+      padding: 10px 6px;
       cursor: pointer;
       text-align: center;
       transition: 0.15s;
@@ -258,21 +140,21 @@
     }
 
     .food-btn.selected {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary-dark);
+      background: #ff6b8b;
+      color: #ffffff;
+      border-color: #e04f6f;
       box-shadow: 0 4px 10px rgba(255, 107, 139, 0.35);
     }
 
     .food-emoji {
-      font-size: 2rem;
+      font-size: 1.9rem;
       display: block;
       margin-bottom: 4px;
     }
 
     .food-name {
       font-weight: bold;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       display: block;
     }
 
@@ -281,34 +163,38 @@
       gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .btn-sub {
-      background: #eee;
+      background: #eeeeee;
       border: none;
       padding: 10px 16px;
       border-radius: 10px;
       font-weight: bold;
       cursor: pointer;
-      color: #555;
+      color: #444;
+      font-size: 0.9rem;
     }
 
     .btn-sub:hover {
-      background: #ddd;
+      background: #dddddd;
     }
 
     .btn-main {
-      background: var(--secondary);
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      background: #ffbe0b;
       border: none;
-      padding: 14px 32px;
+      padding: 14px 20px;
       border-radius: 30px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: bold;
-      color: var(--text-main);
+      color: #3d2c2e;
       cursor: pointer;
       box-shadow: 0 4px 0 #d99b00;
-      transition: 0.15s;
     }
 
     .btn-main:active {
@@ -316,161 +202,48 @@
       box-shadow: 0 1px 0 #d99b00;
     }
 
-    /* 診断結果表示エリア */
-    .result-area {
-      display: none;
-      margin-top: 28px;
-      padding: 24px;
-      border-radius: 18px;
-      background: #fff9fb;
-      border: 3px dashed var(--primary);
-      text-align: center;
-      animation: popIn 0.35s ease-out;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.9); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .stomach-visual {
-      width: 150px;
-      height: 150px;
-      margin: 0 auto 12px;
-    }
-
-    .result-stage {
-      display: inline-block;
-      background: var(--primary-dark);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: bold;
-      padding: 4px 14px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-
-    .result-title {
-      font-size: 1.4rem;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .result-dialogue {
-      background: #fff;
-      border: 2px solid #ffd1dc;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 1rem;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .selected-summary {
+    .selected-list {
+      margin-top: 14px;
       font-size: 0.85rem;
       color: #665;
-    }
-
-    footer {
       text-align: center;
-      padding: 24px;
-      font-size: 0.85rem;
-      color: #887;
-      border-top: 1px solid #ffd6e0;
     }
   </style>
 </head>
 <body>
 
-  <!-- ナビゲーション -->
-  <nav>
-    <a href="#pv">🎬 アニメPV</a>
-    <a href="#characters">🎀 キャラ紹介</a>
-    <a href="#game">🩷 満腹胃袋くんバッジ診断</a>
-  </nav>
-
-  <!-- ヘッダー -->
-  <header>
-    <span class="badge-tag">オリジナル健康コメディアニメ</span>
-    <h1>ムカムカしちゃうヨ！胃袋く〜〜〜ん</h1>
-    <p>食いしん坊なお嬢様と、幽体離脱して暴食を止めようとする胃袋くんのドタバタ消化コメディ！</p>
-  </header>
-
   <div class="container">
+    <header>
+      <span class="badge-tag">グッズ購入者限定コンテンツ</span>
+      <h1>満腹胃袋くんバッジ 連動診断</h1>
+      <p class="subtitle">バッジに詰めた食べ物をすきなだけ選んでね！合計の重さで胃袋くんの反応が変わるよ！</p>
+    </header>
 
-    <!-- 1. YouTube動画セクション -->
-    <section id="pv">
-      <h2 class="section-title">本編・PV動画</h2>
-      <div class="video-wrapper">
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <!-- 胃袋くんリアクションエリア（最初から表示） -->
+    <div class="stomach-stage" id="stomachStage">
+      <div class="stomach-visual" id="stomachSvg"></div>
+      <div class="stage-label" id="stageLabel"></div>
+      <div class="stage-title" id="stageTitle"></div>
+      <div class="stage-dialogue" id="stageDialogue"></div>
+      <div class="status-bar" id="statusBar"></div>
+    </div>
+
+    <!-- 食べ物20品選択エリア -->
+    <div class="menu-box">
+      <div class="menu-heading">▼ 胃袋に詰める食べ物を選んでね（全20品・個数制限なし）</div>
+      <div class="food-grid" id="foodGrid"></div>
+
+      <div class="control-row">
+        <button type="button" class="btn-sub" id="btnAll">20品全部詰める！</button>
+        <button type="button" class="btn-sub" id="btnClear">リセット</button>
       </div>
-      <p class="video-caption">※動画URLの「v=」以降の英数字をコード内の埋め込みURLに入れると再生できます。</p>
-    </section>
 
-    <!-- 2. キャラクター紹介セクション -->
-    <section id="characters">
-      <h2 class="section-title">キャラクター紹介</h2>
-      <div class="char-grid">
-        <div class="char-card">
-          <div class="char-avatar">👑</div>
-          <div class="char-name">爆食お嬢様</div>
-          <div class="char-role">食欲無限大のマイペースお嬢様</div>
-          <div class="char-quote">「あら、別腹はあと3つほどございますわ！」</div>
-          <p class="char-desc">美味しいものを見ると我慢できないお嬢様。胃袋くんの悲鳴にはまったく気づかず、今日もフルコースとスイーツを平らげる。</p>
-        </div>
-
-        <div class="char-card">
-          <div class="char-avatar">🩷</div>
-          <div class="char-name">胃袋くん</div>
-          <div class="char-role">お嬢様の体から幽体離脱する胃袋</div>
-          <div class="char-quote">「お嬢様〜！もう限界です、ムカムカします〜！」</div>
-          <p class="char-desc">食べすぎるとお嬢様の体から抜け出して必死にストップをかけようとする健気な胃袋。消化キャパを超えると顔色がどんどん悪くなる。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. 満腹胃袋くんバッジ連動ミニゲーム -->
-    <section id="game">
-      <h2 class="section-title">満腹胃袋くんバッジ連動診断</h2>
-      <div class="game-box">
-        <div style="text-align: center;">
-          <span class="goods-badge">グッズ購入者限定コンテンツ『満腹胃袋くんバッジ』</span>
-        </div>
-        <p class="game-intro">
-          あなたの『満腹胃袋くんバッジ』に詰めた食べ物を全20品から選んでね！<br>
-          <strong>個数制限なし！</strong>合計の重さに応じて胃袋くんの反応が変わるよ！
-        </p>
-
-        <div class="food-grid" id="foodGrid"></div>
-
-        <div class="control-row">
-          <button type="button" class="btn-sub" onclick="selectAll()">20品全部詰める！</button>
-          <button type="button" class="btn-sub" onclick="clearAll()">リセット</button>
-        </div>
-
-        <div style="text-align: center;">
-          <button type="button" class="btn-main" onclick="diagnose()">満腹胃袋くんバッジに詰める！</button>
-        </div>
-
-        <!-- 結果表示 -->
-        <div class="result-area" id="resultArea">
-          <div class="stomach-visual" id="stomachSvg"></div>
-          <div class="result-stage" id="resultStage"></div>
-          <div class="result-title" id="resultTitle"></div>
-          <div class="result-dialogue" id="resultDialogue"></div>
-          <div class="selected-summary" id="selectedSummary"></div>
-        </div>
-      </div>
-    </section>
-
+      <button type="button" class="btn-main" id="btnCheck">胃袋くんの反応をチェック！</button>
+      <div class="selected-list" id="selectedList">まだ何も入っていません</div>
+    </div>
   </div>
 
-  <footer>
-    &copy; 胃袋とお嬢様 製作委員会
-  </footer>
-
   <script>
-    // ★食べ物リスト（全20品・名前・絵文字・負担ポイントを自由に編集できます）
     const FOOD_ITEMS = [
       { id: 1, name: "いちごショート", emoji: "🍰", point: 3 },
       { id: 2, name: "特上ステーキ", emoji: "🥩", point: 7 },
@@ -494,13 +267,22 @@
       { id: 20, name: "フレッシュりんご", emoji: "🍎", point: 1 }
     ];
 
-    // ★5段階のリアクション設定（20品向けにポイント基準を調整済み）
     const REACTION_STAGES = [
+      {
+        maxPoint: 0,
+        stageLabel: "待機中：ペコペコ状態",
+        title: "「お嬢様、今日は何を食べますか〜？」",
+        color: "#ffb3c6",
+        scale: "scale(0.95)",
+        face: "happy",
+        dialogue: "胃袋くん：「まだお腹は空っぽです！下のメニューから好きな食べ物をタップして詰めてくださいね〜♪」"
+      },
       {
         maxPoint: 8,
         stageLabel: "STAGE 1：快適・ご機嫌！",
         title: "「ちょうどいい腹八分目です〜♪」",
-        color: "#ff9ebb",
+        color: "#ff8fab",
+        scale: "scale(1.0)",
         face: "happy",
         dialogue: "胃袋くん：「お嬢様、とっても優雅で優しいお食事です！これなら消化もバッチリ、鼻歌まじりでお仕事できます〜！」"
       },
@@ -509,6 +291,7 @@
         stageLabel: "STAGE 2：ちょっと満腹",
         title: "「おや、少し苦しくなってきましたぞ…？」",
         color: "#ffd166",
+        scale: "scale(1.05)",
         face: "sweat",
         dialogue: "胃袋くん：「うぷっ…お嬢様、そろそろ温かいお茶にしておきませんか？ちょっとベルトがキツくなってまいりました…！」"
       },
@@ -517,5 +300,145 @@
         stageLabel: "STAGE 3：胃もたれ警報発令！",
         title: "「ムカムカしちゃうヨ〜！ストップです！」",
         color: "#b8c0ff",
+        scale: "scale(1.1)",
         face: "sick",
-        dialogue: "胃袋くん：「ヒィィ！油と糖分のラッシュです
+        dialogue: "胃袋くん：「ヒィィ！油と糖分のラッシュです〜！幽体離脱して止めに行きますから、もうスプーンを置いてください〜！」"
+      },
+      {
+        maxPoint: 60,
+        stageLabel: "STAGE 4：限界突破・真っ青！",
+        title: "「ぎゃあああ！消化が追いつきません！！」",
+        color: "#72efdd",
+        scale: "scale(1.15)",
+        face: "panic",
+        dialogue: "胃袋くん：「お嬢様ぁぁ！これ以上入れたらパンパンに破裂しちゃいます！胃薬！今すぐ胃薬を呼んでください〜！！」"
+      },
+      {
+        maxPoint: 999,
+        stageLabel: "STAGE 5：完全キャパオーバー・昇天",
+        title: "「さようならお嬢様…天国へ旅立ちます…」",
+        color: "#d8bbff",
+        scale: "scale(1.2)",
+        face: "ghost",
+        dialogue: "胃袋くん：「…………（無言で天に召される胃袋くん。お嬢様『あら、まだデザートが入りますわね？』）」"
+      }
+    ];
+
+    const selectedIds = new Set();
+
+    function createStomachSVG(color, face) {
+      let eyes = '<circle cx="65" cy="75" r="5" fill="#333"/><circle cx="95" cy="75" r="5" fill="#333"/>';
+      let mouth = '<path d="M70 92 Q80 102 90 92" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      let extra = '';
+
+      if (face === "sweat") {
+        mouth = '<path d="M70 96 Q80 88 90 96" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>';
+        extra = '<path d="M112 58 Q117 68 112 73 Q107 68 112 58" fill="#4cc9f0"/>';
+      } else if (face === "sick") {
+        eyes = '<path d="M58 72 L70 78 L58 82" stroke="#333" stroke-width="3" fill="none"/><path d="M102 72 L90 78 L102 82" stroke="#333" stroke-width="3" fill="none"/>';
+        mouth = '<path d="M68 95 Q74 90 80 95 Q86 100 92 95" stroke="#333" stroke-width="3" fill="none"/>';
+      } else if (face === "panic") {
+        eyes = '<circle cx="65" cy="75" r="8" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="65" cy="75" r="2" fill="#333"/><circle cx="95" cy="75" r="8" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="95" cy="75" r="2" fill="#333"/>';
+        mouth = '<ellipse cx="80" cy="96" rx="10" ry="12" fill="#333"/>';
+      } else if (face === "ghost") {
+        eyes = '<text x="56" y="80" font-size="16" font-weight="bold" fill="#333">×</text><text x="88" y="80" font-size="16" font-weight="bold" fill="#333">×</text>';
+        mouth = '<path d="M72 95 L88 95" stroke="#333" stroke-width="3"/>';
+        extra = '<ellipse cx="80" cy="24" rx="22" ry="6" fill="none" stroke="#ffbe0b" stroke-width="4"/>';
+      }
+
+      return '<svg viewBox="0 0 160 150" width="150" height="150">' +
+        extra +
+        '<path d="M65 32 C65 45, 45 48, 40 72 C34 102, 58 128, 92 124 C122 120, 134 92, 122 68 C114 52, 92 54, 85 45 L85 32 Z" fill="' + color + '" stroke="#3d2c2e" stroke-width="4" stroke-linejoin="round"/>' +
+        eyes +
+        mouth +
+        '</svg>';
+    }
+
+    function updateView() {
+      let totalPoint = 0;
+      const chosenNames = [];
+
+      FOOD_ITEMS.forEach(function(item) {
+        if (selectedIds.has(item.id)) {
+          totalPoint += item.point;
+          chosenNames.push(item.emoji + item.name);
+        }
+      });
+
+      let stage = REACTION_STAGES[REACTION_STAGES.length - 1];
+      for (let i = 0; i < REACTION_STAGES.length; i++) {
+        if (totalPoint <= REACTION_STAGES[i].maxPoint) {
+          stage = REACTION_STAGES[i];
+          break;
+        }
+      }
+
+      const visualEl = document.getElementById("stomachSvg");
+      visualEl.innerHTML = createStomachSVG(stage.color, stage.face);
+      visualEl.style.transform = stage.scale;
+
+      document.getElementById("stageLabel").textContent = stage.stageLabel;
+      document.getElementById("stageTitle").textContent = stage.title;
+      document.getElementById("stageDialogue").textContent = stage.dialogue;
+      document.getElementById("statusBar").textContent = "選択中：" + chosenNames.length + "品 ／ 満腹度：" + totalPoint + "pt";
+
+      if (chosenNames.length === 0) {
+        document.getElementById("selectedList").textContent = "まだ何も入っていません";
+      } else {
+        document.getElementById("selectedList").textContent = "詰めた食べ物：" + chosenNames.join(" / ");
+      }
+    }
+
+    function init() {
+      const foodGrid = document.getElementById("foodGrid");
+
+      FOOD_ITEMS.forEach(function(item) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "food-btn";
+        btn.dataset.id = item.id;
+        btn.innerHTML = '<span class="food-emoji">' + item.emoji + '</span><span class="food-name">' + item.name + '</span>';
+
+        btn.addEventListener("click", function() {
+          if (selectedIds.has(item.id)) {
+            selectedIds.delete(item.id);
+            btn.classList.remove("selected");
+          } else {
+            selectedIds.add(item.id);
+            btn.classList.add("selected");
+          }
+          updateView();
+        });
+
+        foodGrid.appendChild(btn);
+      });
+
+      document.getElementById("btnAll").addEventListener("click", function() {
+        document.querySelectorAll(".food-btn").forEach(function(btn) {
+          const id = Number(btn.dataset.id);
+          selectedIds.add(id);
+          btn.classList.add("selected");
+        });
+        updateView();
+      });
+
+      document.getElementById("btnClear").addEventListener("click", function() {
+        selectedIds.clear();
+        document.querySelectorAll(".food-btn").forEach(function(btn) {
+          btn.classList.remove("selected");
+        });
+        updateView();
+      });
+
+      document.getElementById("btnCheck").addEventListener("click", function() {
+        updateView();
+        document.getElementById("stomachStage").scrollIntoView({ behavior: "smooth" });
+      });
+
+      updateView();
+    }
+
+    init();
+  </script>
+</body>
+</html>

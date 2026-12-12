@@ -51,7 +51,6 @@
       margin-top: 6px;
     }
 
-    /* 胃袋くんステージ（常時表示） */
     .stomach-stage {
       background: #ffffff;
       border: 3px solid #ff6b8b;
@@ -102,7 +101,6 @@
       color: #e04f6f;
     }
 
-    /* 食べ物選択エリア */
     .menu-box {
       background: #ffffff;
       border-radius: 20px;
@@ -150,6 +148,14 @@
       font-size: 1.9rem;
       display: block;
       margin-bottom: 4px;
+    }
+
+    .food-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 4px;
     }
 
     .food-name {
@@ -219,7 +225,6 @@
       <p class="subtitle">バッジに詰めた食べ物をすきなだけ選んでね！合計の重さで胃袋くんの反応が変わるよ！</p>
     </header>
 
-    <!-- 胃袋くんリアクションエリア（最初から表示） -->
     <div class="stomach-stage" id="stomachStage">
       <div class="stomach-visual" id="stomachSvg"></div>
       <div class="stage-label" id="stageLabel"></div>
@@ -228,7 +233,6 @@
       <div class="status-bar" id="statusBar"></div>
     </div>
 
-    <!-- 食べ物20品選択エリア -->
     <div class="menu-box">
       <div class="menu-heading">▼ 胃袋に詰める食べ物を選んでね（全20品・個数制限なし）</div>
       <div class="food-grid" id="foodGrid"></div>
@@ -244,27 +248,28 @@
   </div>
 
   <script>
+    // ★イラスト画像を使いたい行だけ img: "ファイル名.png" を足してください（最初は空欄 "" なので絵文字が出ます）
     const FOOD_ITEMS = [
-      { id: 1, name: "いちごショート", emoji: "🍰", point: 3 },
-      { id: 2, name: "特上ステーキ", emoji: "🥩", point: 7 },
-      { id: 3, name: "山盛りラーメン", emoji: "🍜", point: 7 },
-      { id: 4, name: "タピオカミルク", emoji: "🧋", point: 4 },
-      { id: 5, name: "激辛カレー", emoji: "🍛", point: 8 },
-      { id: 6, name: "揚げたて唐揚げ", emoji: "🍗", point: 5 },
-      { id: 7, name: "パフェ特盛", emoji: "🍨", point: 6 },
-      { id: 8, name: "おにぎり", emoji: "🍙", point: 2 },
-      { id: 9, name: "ハンバーガー", emoji: "🍔", point: 6 },
-      { id: 10, name: "温かいお茶", emoji: "🍵", point: 1 },
-      { id: 11, name: "ホールピザ", emoji: "🍕", point: 8 },
-      { id: 12, name: "特上お寿司", emoji: "🍣", point: 4 },
-      { id: 13, name: "山盛りポテト", emoji: "🍟", point: 5 },
-      { id: 14, name: "パンケーキ", emoji: "🥞", point: 5 },
-      { id: 15, name: "ドーナツ", emoji: "🍩", point: 4 },
-      { id: 16, name: "たこ焼き", emoji: "🐙", point: 4 },
-      { id: 17, name: "天ぷら盛り", emoji: "🍤", point: 6 },
-      { id: 18, name: "プリンアラモード", emoji: "🍮", point: 4 },
-      { id: 19, name: "アイスクリーム", emoji: "🍦", point: 3 },
-      { id: 20, name: "フレッシュりんご", emoji: "🍎", point: 1 }
+      { id: 1, name: "いちごショート", emoji: "🍰", img: "", point: 3 },
+      { id: 2, name: "特上ステーキ", emoji: "🥩", img: "", point: 7 },
+      { id: 3, name: "山盛りラーメン", emoji: "🍜", img: "", point: 7 },
+      { id: 4, name: "タピオカミルク", emoji: "🧋", img: "", point: 4 },
+      { id: 5, name: "激辛カレー", emoji: "🍛", img: "", point: 8 },
+      { id: 6, name: "揚げたて唐揚げ", emoji: "🍗", img: "", point: 5 },
+      { id: 7, name: "パフェ特盛", emoji: "🍨", img: "", point: 6 },
+      { id: 8, name: "おにぎり", emoji: "🍙", img: "", point: 2 },
+      { id: 9, name: "ハンバーガー", emoji: "🍔", img: "", point: 6 },
+      { id: 10, name: "温かいお茶", emoji: "🍵", img: "", point: 1 },
+      { id: 11, name: "ホールピザ", emoji: "🍕", img: "", point: 8 },
+      { id: 12, name: "特上お寿司", emoji: "🍣", img: "", point: 4 },
+      { id: 13, name: "山盛りポテト", emoji: "🍟", img: "", point: 5 },
+      { id: 14, name: "パンケーキ", emoji: "🥞", img: "", point: 5 },
+      { id: 15, name: "ドーナツ", emoji: "🍩", img: "", point: 4 },
+      { id: 16, name: "たこ焼き", emoji: "🐙", img: "", point: 4 },
+      { id: 17, name: "天ぷら盛り", emoji: "🍤", img: "", point: 6 },
+      { id: 18, name: "プリンアラモード", emoji: "🍮", img: "", point: 4 },
+      { id: 19, name: "アイスクリーム", emoji: "🍦", img: "", point: 3 },
+      { id: 20, name: "フレッシュりんご", emoji: "🍎", img: "", point: 1 }
     ];
 
     const REACTION_STAGES = [
@@ -361,7 +366,7 @@
       FOOD_ITEMS.forEach(function(item) {
         if (selectedIds.has(item.id)) {
           totalPoint += item.point;
-          chosenNames.push(item.emoji + item.name);
+          chosenNames.push(item.name);
         }
       });
 
@@ -397,7 +402,12 @@
         btn.type = "button";
         btn.className = "food-btn";
         btn.dataset.id = item.id;
-        btn.innerHTML = '<span class="food-emoji">' + item.emoji + '</span><span class="food-name">' + item.name + '</span>';
+
+        const visualPart = item.img
+          ? '<img src="' + item.img + '" alt="' + item.name + '" class="food-img">'
+          : '<span class="food-emoji">' + item.emoji + '</span>';
+
+        btn.innerHTML = visualPart + '<span class="food-name">' + item.name + '</span>';
 
         btn.addEventListener("click", function() {
           if (selectedIds.has(item.id)) {

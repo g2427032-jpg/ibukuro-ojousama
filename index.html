@@ -234,11 +234,11 @@
     </div>
 
     <div class="menu-box">
-      <div class="menu-heading">▼ 胃袋に詰める食べ物を選んでね（全20品・個数制限なし）</div>
+      <div class="menu-heading">▼ 胃袋に詰める食べ物を選んでね（全18品・個数制限なし）</div>
       <div class="food-grid" id="foodGrid"></div>
 
       <div class="control-row">
-        <button type="button" class="btn-sub" id="btnAll">20品全部詰める！</button>
+        <button type="button" class="btn-sub" id="btnAll">18品全部詰める！</button>
         <button type="button" class="btn-sub" id="btnClear">リセット</button>
       </div>
 
@@ -248,28 +248,26 @@
   </div>
 
   <script>
-    // ★イラスト画像を使いたい行だけ img: "ファイル名.png" を足してください（最初は空欄 "" なので絵文字が出ます）
+    // ★ご指定の18品（順番通り）。イラスト画像を使いたい行だけ img: "ファイル名.png" を入れてください。
     const FOOD_ITEMS = [
-      { id: 1, name: "いちごショート", emoji: "🍰", img: "名称未設定のアートワーク 125.png", point: 3 },
-      { id: 2, name: "特上ステーキ", emoji: "🥩", img: "", point: 7 },
-      { id: 3, name: "山盛りラーメン", emoji: "🍜", img: "", point: 7 },
-      { id: 4, name: "タピオカミルク", emoji: "🧋", img: "", point: 4 },
-      { id: 5, name: "激辛カレー", emoji: "🍛", img: "", point: 8 },
-      { id: 6, name: "揚げたて唐揚げ", emoji: "🍗", img: "", point: 5 },
-      { id: 7, name: "パフェ特盛", emoji: "🍨", img: "", point: 6 },
-      { id: 8, name: "おにぎり", emoji: "🍙", img: "", point: 2 },
-      { id: 9, name: "ハンバーガー", emoji: "🍔", img: "", point: 6 },
-      { id: 10, name: "温かいお茶", emoji: "🍵", img: "", point: 1 },
-      { id: 11, name: "ホールピザ", emoji: "🍕", img: "", point: 8 },
-      { id: 12, name: "特上お寿司", emoji: "🍣", img: "", point: 4 },
-      { id: 13, name: "山盛りポテト", emoji: "🍟", img: "", point: 5 },
-      { id: 14, name: "パンケーキ", emoji: "🥞", img: "", point: 5 },
-      { id: 15, name: "ドーナツ", emoji: "🍩", img: "", point: 4 },
-      { id: 16, name: "たこ焼き", emoji: "🐙", img: "", point: 4 },
-      { id: 17, name: "天ぷら盛り", emoji: "🍤", img: "", point: 6 },
-      { id: 18, name: "プリンアラモード", emoji: "🍮", img: "", point: 4 },
-      { id: 19, name: "アイスクリーム", emoji: "🍦", img: "", point: 3 },
-      { id: 20, name: "フレッシュりんご", emoji: "🍎", img: "", point: 1 }
+      { id: 1,  name: "オムライス",       emoji: "🍳", img: "", point: 5 },
+      { id: 2,  name: "目玉焼き",         emoji: "🍳", img: "", point: 2 },
+      { id: 3,  name: "ウインナー",       emoji: "🌭", img: "", point: 3 },
+      { id: 4,  name: "クロワッサン",     emoji: "🥐", img: "", point: 3 },
+      { id: 5,  name: "フライドチキン",   emoji: "🍗", img: "", point: 6 },
+      { id: 6,  name: "ピザ",             emoji: "🍕", img: "", point: 7 },
+      { id: 7,  name: "ハンバーガー",     emoji: "🍔", img: "", point: 6 },
+      { id: 8,  name: "寿司",             emoji: "🍣", img: "", point: 4 },
+      { id: 9,  name: "おにぎり",         emoji: "🍙", img: "", point: 2 },
+      { id: 10, name: "チーズハンバーグ", emoji: "🍖", img: "", point: 7 },
+      { id: 11, name: "フライドポテト",   emoji: "🍟", img: "", point: 5 },
+      { id: 12, name: "ブロッコリー",     emoji: "🥦", img: "", point: 1 },
+      { id: 13, name: "きのこ",           emoji: "🍄", img: "", point: 1 },
+      { id: 14, name: "トマト",           emoji: "🍅", img: "", point: 1 },
+      { id: 15, name: "きゅうり",         emoji: "🥒", img: "", point: 1 },
+      { id: 16, name: "ドーナツ",         emoji: "🍩", img: "", point: 4 },
+      { id: 17, name: "いちご",           emoji: "🍓", img: "", point: 1 },
+      { id: 18, name: "ショートケーキ",   emoji: "🍰", img: "", point: 4 }
     ];
 
     const REACTION_STAGES = [
@@ -283,7 +281,7 @@
         dialogue: "胃袋くん：「まだお腹は空っぽです！下のメニューから好きな食べ物をタップして詰めてくださいね〜♪」"
       },
       {
-        maxPoint: 8,
+        maxPoint: 6,
         stageLabel: "STAGE 1：快適・ご機嫌！",
         title: "「ちょうどいい腹八分目です〜♪」",
         color: "#ff8fab",
@@ -292,25 +290,25 @@
         dialogue: "胃袋くん：「お嬢様、とっても優雅で優しいお食事です！これなら消化もバッチリ、鼻歌まじりでお仕事できます〜！」"
       },
       {
-        maxPoint: 20,
+        maxPoint: 15,
         stageLabel: "STAGE 2：ちょっと満腹",
         title: "「おや、少し苦しくなってきましたぞ…？」",
         color: "#ffd166",
         scale: "scale(1.05)",
         face: "sweat",
-        dialogue: "胃袋くん：「うぷっ…お嬢様、そろそろ温かいお茶にしておきませんか？ちょっとベルトがキツくなってまいりました…！」"
+        dialogue: "胃袋くん：「うぷっ…お嬢様、そろそろひと休みしませんか？ちょっとベルトがキツくなってまいりました…！」"
       },
       {
-        maxPoint: 38,
+        maxPoint: 28,
         stageLabel: "STAGE 3：胃もたれ警報発令！",
         title: "「ムカムカしちゃうヨ〜！ストップです！」",
         color: "#b8c0ff",
         scale: "scale(1.1)",
         face: "sick",
-        dialogue: "胃袋くん：「ヒィィ！油と糖分のラッシュです〜！幽体離脱して止めに行きますから、もうスプーンを置いてください〜！」"
+        dialogue: "胃袋くん：「ヒィィ！ボリューム満点のラッシュです〜！幽体離脱して止めに行きますから、もうスプーンを置いてください〜！」"
       },
       {
-        maxPoint: 60,
+        maxPoint: 45,
         stageLabel: "STAGE 4：限界突破・真っ青！",
         title: "「ぎゃあああ！消化が追いつきません！！」",
         color: "#72efdd",
@@ -325,7 +323,7 @@
         color: "#d8bbff",
         scale: "scale(1.2)",
         face: "ghost",
-        dialogue: "胃袋くん：「…………（無言で天に召される胃袋くん。お嬢様『あら、まだデザートが入りますわね？』）」"
+        dialogue: "胃袋くん：「…………（無言で天に召される胃袋くん。お嬢様『あら、まだ別腹が残っておりますわよ？』）」"
       }
     ];
 

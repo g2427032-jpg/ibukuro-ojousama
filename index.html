@@ -12,11 +12,17 @@
     }
 
     body {
+      /* ★全体のフォントを変えたいときはこの行を書き換えてください */
       font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
       background-color: #fff6f8;
       color: #3d2c2e;
       line-height: 1.6;
       padding: 20px 14px 50px;
+    }
+
+    /* ボタンや入力系にも同じフォントを適用 */
+    button {
+      font-family: inherit;
     }
 
     .container {
@@ -238,7 +244,6 @@
       <div class="food-grid" id="foodGrid"></div>
 
       <div class="control-row">
-        <button type="button" class="btn-sub" id="btnAll">18品全部詰める！</button>
         <button type="button" class="btn-sub" id="btnClear">リセット</button>
       </div>
 
@@ -248,7 +253,6 @@
   </div>
 
   <script>
-    // ★ご指定の18品（順番通り）。イラスト画像を使いたい行だけ img: "ファイル名.png" を入れてください。
     const FOOD_ITEMS = [
       { id: 1,  name: "オムライス",       emoji: "🍳", img: "", point: 5 },
       { id: 2,  name: "目玉焼き",         emoji: "🍳", img: "", point: 2 },
@@ -419,15 +423,6 @@
         });
 
         foodGrid.appendChild(btn);
-      });
-
-      document.getElementById("btnAll").addEventListener("click", function() {
-        document.querySelectorAll(".food-btn").forEach(function(btn) {
-          const id = Number(btn.dataset.id);
-          selectedIds.add(id);
-          btn.classList.add("selected");
-        });
-        updateView();
       });
 
       document.getElementById("btnClear").addEventListener("click", function() {

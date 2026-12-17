@@ -268,9 +268,9 @@
 
     <!-- 2. タイトル -->
     <header>
-      <span class="badge-tag">グッズ購入者限定コンテンツ</span>
+      <span class="badge-tag">バッジ購入者限定コンテンツ</span>
       <h1>満腹胃袋くんバッジ 連動診断</h1>
-      <p class="subtitle">バッジに詰めた食べ物をすきなだけ選んでね！合計の重さで胃袋くんの反応が変わるよ！</p>
+      <p class="subtitle">バッジに詰めた食べ物を選んでね！合計の重さで胃袋くんの反応が変わるよ！</p>
     </header>
 
     <!-- 3. 胃袋くんリアクションエリア -->
@@ -300,7 +300,7 @@
     // ★18品リスト（sweet: true がスイーツ系。img: "ファイル名.png" で画像差し替え可能）
     const FOOD_ITEMS = [
       { id: 1,  name: "オムライス",       emoji: "🍳", img: "オム.png", point: 5, sweet: false },
-      { id: 2,  name: "目玉焼き",         emoji: "🍳", img: "", point: 2, sweet: false },
+      { id: 2,  name: "目玉焼き",         emoji: "", img: "", point: 2, sweet: false },
       { id: 3,  name: "ウインナー",       emoji: "🌭", img: "", point: 3, sweet: false },
       { id: 4,  name: "クロワッサン",     emoji: "🥐", img: "", point: 3, sweet: true },
       { id: 5,  name: "フライドチキン",   emoji: "🍗", img: "", point: 6, sweet: false },
@@ -324,57 +324,57 @@
       {
         maxPoint: 0,
         stageLabel: "待機中：ペコペコ状態",
-        title: "「お嬢様、今日は何を食べますか〜？」",
+        title: "「お嬢様、今日は何を食べるんだい？」",
         color: "#ffb3c6",
         img: "",
         scale: "scale(0.95)",
         face: "happy",
-        dialogue: "胃袋くん：「まだお腹は空っぽです！下のメニューから好きな食べ物をタップして詰めてくださいね〜♪」"
+        dialogue: "胃袋くん：「まだお腹は空っぽだい！下のメニューから好きな食べ物をタップして詰めるい！食べ過ぎはやめてくれい…？」"
       },
       {
         maxPoint: 6,
         stageLabel: "STAGE 1：快適・ご機嫌！",
-        title: "「ちょうどいい腹八分目です〜♪」",
+        title: "「ちょうどいい！腹八分目だい〜♪」",
         color: "#ff8fab",
         img: "",
         scale: "scale(1.0)",
         face: "happy",
-        dialogue: "胃袋くん：「お嬢様、とっても優雅で優しいお食事です！これなら消化もバッチリ、鼻歌まじりでお仕事できます〜！」"
+        dialogue: "胃袋くん：「お嬢様、とっても優雅で優しいお食事だい！これなら消化もバッチリ、余裕でお仕事できるい〜！」"
       },
       {
         maxPoint: 15,
         stageLabel: "STAGE 2：ちょっと満腹",
-        title: "「おや、少し苦しくなってきましたぞ…？」",
+        title: "「う、ちょっと苦しくなってきたい…」",
         color: "#ffd166",
         img: "",
         scale: "scale(1.05)",
         face: "sweat",
-        dialogue: "胃袋くん：「うぷっ…お嬢様、そろそろひと休みしませんか？ちょっとベルトがキツくなってまいりました…！」"
+        dialogue: "胃袋くん：「うぷっ…お嬢様、そろそろひと休みしない？ちょっと胃壁がキツくなってきたい…！」"
       },
       {
         maxPoint: 28,
         stageLabel: "STAGE 3：胃もたれ警報発令！",
-        title: "「ムカムカしちゃうヨ〜！ストップです！」",
+        title: "「ムカムカしちゃうヨ〜！ストップだい！」",
         color: "#b8c0ff",
         img: "",
         scale: "scale(1.1)",
         face: "sick",
-        dialogue: "胃袋くん：「ヒィィ！ボリューム満点のラッシュです〜！幽体離脱して止めに行きますから、もうスプーンを置いてください〜！」"
+        dialogue: "胃袋くん：「ヒィィ！ボリューム満点のラッシュだい〜！幽体離脱して止めに行くから、もうフォークを置いてくれい〜！」"
       },
       {
         maxPoint: 45,
         stageLabel: "STAGE 4：限界突破・真っ青！",
-        title: "「ぎゃあああ！消化が追いつきません！！」",
+        title: "「ぎゃあああ！消化が追いつかない〜〜！！」",
         color: "#72efdd",
         img: "",
         scale: "scale(1.15)",
         face: "panic",
-        dialogue: "胃袋くん：「お嬢様ぁぁ！これ以上入れたらパンパンに破裂しちゃいます！胃薬！今すぐ胃薬を呼んでください〜！！」"
+        dialogue: "胃袋くん：「ご主人！これ以上入れたらパンパンに破裂しちゃうい！胃薬！今すぐ胃薬をのむんだい〜！！」"
       },
       {
         maxPoint: 999,
         stageLabel: "STAGE 5：完全キャパオーバー・昇天",
-        title: "「さようならお嬢様…天国へ旅立ちます…」",
+        title: "「さようならご主人……」",
         color: "#d8bbff",
         img: "",
         scale: "scale(1.2)",
@@ -386,12 +386,12 @@
     // ★スイーツ系が2個以上選ばれたときの専用反応（img: "ファイル名.png" で差し替え可）
     const SWEET_REACTION = {
       stageLabel: "甘党注意報：スイーツラッシュ！",
-      title: "「お嬢様〜！甘いものがたくさんです〜！」",
+      title: "「ご主人〜！甘いものがたくさんだい〜！」",
       color: "#ffc6ff",
       img: "",
       scale: "scale(1.08)",
       face: "sweat",
-      dialogue: "胃袋くん：「お嬢様、スイーツだらけで糖分がすごいことになってます〜！幸せだけど、胃もたれしないかちょっとドキドキです〜！」"
+      dialogue: "胃袋くん：「ご主人、スイーツだらけで糖分がすごいことになってるい〜！幸せだけど、胃もたれしないかちょっとドキドキするい〜！」"
     };
 
     const selectedIds = new Set();

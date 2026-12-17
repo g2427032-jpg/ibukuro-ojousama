@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -12,16 +13,14 @@
     }
 
     body {
-      /* ★全体のフォントを変えたいときはこの行を書き換えてください */
-      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+      font-family: "A P-OTF UD新丸ゴ Pr6N", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
       background-color: #fff6f8;
       color: #3d2c2e;
       line-height: 1.6;
       padding: 20px 14px 50px;
     }
 
-    /* ボタンや入力系にも同じフォントを適用 */
-    button {
+    button, video {
       font-family: inherit;
     }
 
@@ -30,9 +29,35 @@
       margin: 0 auto;
     }
 
+    /* 一番上の動画エリア */
+    .top-video-box {
+      background: #ffffff;
+      border: 3px solid #ff6b8b;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(255, 107, 139, 0.15);
+      text-align: center;
+    }
+
+    .video-heading {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #e04f6f;
+      margin-bottom: 10px;
+    }
+
+    .video-player {
+      width: 100%;
+      max-height: 420px;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+    }
+
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .badge-tag {
@@ -71,7 +96,17 @@
       width: 160px;
       height: 160px;
       margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.25s ease;
+    }
+
+    .stomach-img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      display: block;
     }
 
     .stage-label {
@@ -225,12 +260,20 @@
 <body>
 
   <div class="container">
+    <!-- 1. 一番上に動画 -->
+    <div class="top-video-box">
+      <div class="video-heading">胃袋ケースの付け方</div>
+      <video class="video-player" src="胃袋ケース付け方.mp4" controls playsinline></video>
+    </div>
+
+    <!-- 2. タイトル -->
     <header>
       <span class="badge-tag">グッズ購入者限定コンテンツ</span>
       <h1>満腹胃袋くんバッジ 連動診断</h1>
       <p class="subtitle">バッジに詰めた食べ物をすきなだけ選んでね！合計の重さで胃袋くんの反応が変わるよ！</p>
     </header>
 
+    <!-- 3. 胃袋くんリアクションエリア -->
     <div class="stomach-stage" id="stomachStage">
       <div class="stomach-visual" id="stomachSvg"></div>
       <div class="stage-label" id="stageLabel"></div>
@@ -239,6 +282,7 @@
       <div class="status-bar" id="statusBar"></div>
     </div>
 
+    <!-- 4. 食べ物18品選択エリア -->
     <div class="menu-box">
       <div class="menu-heading">▼ 胃袋に詰める食べ物を選んでね（全18品・個数制限なし）</div>
       <div class="food-grid" id="foodGrid"></div>
@@ -253,33 +297,36 @@
   </div>
 
   <script>
+    // ★18品リスト（sweet: true がスイーツ系。img: "ファイル名.png" で画像差し替え可能）
     const FOOD_ITEMS = [
-      { id: 1,  name: "オムライス",       emoji: "🍳", img: "", point: 5 },
-      { id: 2,  name: "目玉焼き",         emoji: "🍳", img: "", point: 2 },
-      { id: 3,  name: "ウインナー",       emoji: "🌭", img: "", point: 3 },
-      { id: 4,  name: "クロワッサン",     emoji: "🥐", img: "", point: 3 },
-      { id: 5,  name: "フライドチキン",   emoji: "🍗", img: "", point: 6 },
-      { id: 6,  name: "ピザ",             emoji: "🍕", img: "", point: 7 },
-      { id: 7,  name: "ハンバーガー",     emoji: "🍔", img: "", point: 6 },
-      { id: 8,  name: "寿司",             emoji: "🍣", img: "", point: 4 },
-      { id: 9,  name: "おにぎり",         emoji: "🍙", img: "", point: 2 },
-      { id: 10, name: "チーズハンバーグ", emoji: "🍖", img: "", point: 7 },
-      { id: 11, name: "フライドポテト",   emoji: "🍟", img: "", point: 5 },
-      { id: 12, name: "ブロッコリー",     emoji: "🥦", img: "", point: 1 },
-      { id: 13, name: "きのこ",           emoji: "🍄", img: "", point: 1 },
-      { id: 14, name: "トマト",           emoji: "🍅", img: "", point: 1 },
-      { id: 15, name: "きゅうり",         emoji: "🥒", img: "", point: 1 },
-      { id: 16, name: "ドーナツ",         emoji: "🍩", img: "", point: 4 },
-      { id: 17, name: "いちご",           emoji: "🍓", img: "", point: 1 },
-      { id: 18, name: "ショートケーキ",   emoji: "🍰", img: "", point: 4 }
+      { id: 1,  name: "オムライス",       emoji: "🍳", img: "", point: 5, sweet: false },
+      { id: 2,  name: "目玉焼き",         emoji: "🍳", img: "", point: 2, sweet: false },
+      { id: 3,  name: "ウインナー",       emoji: "🌭", img: "", point: 3, sweet: false },
+      { id: 4,  name: "クロワッサン",     emoji: "🥐", img: "", point: 3, sweet: true },
+      { id: 5,  name: "フライドチキン",   emoji: "🍗", img: "", point: 6, sweet: false },
+      { id: 6,  name: "ピザ",             emoji: "🍕", img: "", point: 7, sweet: false },
+      { id: 7,  name: "ハンバーガー",     emoji: "🍔", img: "", point: 6, sweet: false },
+      { id: 8,  name: "寿司",             emoji: "🍣", img: "", point: 4, sweet: false },
+      { id: 9,  name: "おにぎり",         emoji: "🍙", img: "", point: 2, sweet: false },
+      { id: 10, name: "チーズハンバーグ", emoji: "🍖", img: "", point: 7, sweet: false },
+      { id: 11, name: "フライドポテト",   emoji: "🍟", img: "", point: 5, sweet: false },
+      { id: 12, name: "ブロッコリー",     emoji: "🥦", img: "", point: 1, sweet: false },
+      { id: 13, name: "きのこ",           emoji: "🍄", img: "", point: 1, sweet: false },
+      { id: 14, name: "トマト",           emoji: "🍅", img: "", point: 1, sweet: false },
+      { id: 15, name: "きゅうり",         emoji: "🥒", img: "", point: 1, sweet: false },
+      { id: 16, name: "ドーナツ",         emoji: "🍩", img: "", point: 4, sweet: true },
+      { id: 17, name: "いちご",           emoji: "🍓", img: "", point: 1, sweet: true },
+      { id: 18, name: "ショートケーキ",   emoji: "🍰", img: "", point: 4, sweet: true }
     ];
 
+    // ★胃袋くんの反応（img: "ファイル名.png" を入れると自分のイラスト画像に変わります）
     const REACTION_STAGES = [
       {
         maxPoint: 0,
         stageLabel: "待機中：ペコペコ状態",
         title: "「お嬢様、今日は何を食べますか〜？」",
         color: "#ffb3c6",
+        img: "",
         scale: "scale(0.95)",
         face: "happy",
         dialogue: "胃袋くん：「まだお腹は空っぽです！下のメニューから好きな食べ物をタップして詰めてくださいね〜♪」"
@@ -289,6 +336,7 @@
         stageLabel: "STAGE 1：快適・ご機嫌！",
         title: "「ちょうどいい腹八分目です〜♪」",
         color: "#ff8fab",
+        img: "",
         scale: "scale(1.0)",
         face: "happy",
         dialogue: "胃袋くん：「お嬢様、とっても優雅で優しいお食事です！これなら消化もバッチリ、鼻歌まじりでお仕事できます〜！」"
@@ -298,6 +346,7 @@
         stageLabel: "STAGE 2：ちょっと満腹",
         title: "「おや、少し苦しくなってきましたぞ…？」",
         color: "#ffd166",
+        img: "",
         scale: "scale(1.05)",
         face: "sweat",
         dialogue: "胃袋くん：「うぷっ…お嬢様、そろそろひと休みしませんか？ちょっとベルトがキツくなってまいりました…！」"
@@ -307,6 +356,7 @@
         stageLabel: "STAGE 3：胃もたれ警報発令！",
         title: "「ムカムカしちゃうヨ〜！ストップです！」",
         color: "#b8c0ff",
+        img: "",
         scale: "scale(1.1)",
         face: "sick",
         dialogue: "胃袋くん：「ヒィィ！ボリューム満点のラッシュです〜！幽体離脱して止めに行きますから、もうスプーンを置いてください〜！」"
@@ -316,6 +366,7 @@
         stageLabel: "STAGE 4：限界突破・真っ青！",
         title: "「ぎゃあああ！消化が追いつきません！！」",
         color: "#72efdd",
+        img: "",
         scale: "scale(1.15)",
         face: "panic",
         dialogue: "胃袋くん：「お嬢様ぁぁ！これ以上入れたらパンパンに破裂しちゃいます！胃薬！今すぐ胃薬を呼んでください〜！！」"
@@ -325,11 +376,23 @@
         stageLabel: "STAGE 5：完全キャパオーバー・昇天",
         title: "「さようならお嬢様…天国へ旅立ちます…」",
         color: "#d8bbff",
+        img: "",
         scale: "scale(1.2)",
         face: "ghost",
         dialogue: "胃袋くん：「…………（無言で天に召される胃袋くん。お嬢様『あら、まだ別腹が残っておりますわよ？』）」"
       }
     ];
+
+    // ★スイーツ系が2個以上選ばれたときの専用反応（img: "ファイル名.png" で差し替え可）
+    const SWEET_REACTION = {
+      stageLabel: "甘党注意報：スイーツラッシュ！",
+      title: "「お嬢様〜！甘いものがたくさんです〜！」",
+      color: "#ffc6ff",
+      img: "",
+      scale: "scale(1.08)",
+      face: "sweat",
+      dialogue: "胃袋くん：「お嬢様、スイーツだらけで糖分がすごいことになってます〜！幸せだけど、胃もたれしないかちょっとドキドキです〜！」"
+    };
 
     const selectedIds = new Set();
 
@@ -363,12 +426,16 @@
 
     function updateView() {
       let totalPoint = 0;
+      let sweetCount = 0;
       const chosenNames = [];
 
       FOOD_ITEMS.forEach(function(item) {
         if (selectedIds.has(item.id)) {
           totalPoint += item.point;
           chosenNames.push(item.name);
+          if (item.sweet) {
+            sweetCount += 1;
+          }
         }
       });
 
@@ -380,14 +447,23 @@
         }
       }
 
+      // スイーツ系が2個以上選ばれた場合はスイーツ反応を優先
+      if (sweetCount >= 2) {
+        stage = SWEET_REACTION;
+      }
+
       const visualEl = document.getElementById("stomachSvg");
-      visualEl.innerHTML = createStomachSVG(stage.color, stage.face);
+      if (stage.img) {
+        visualEl.innerHTML = '<img src="' + stage.img + '" alt="' + stage.stageLabel + '" class="stomach-img">';
+      } else {
+        visualEl.innerHTML = createStomachSVG(stage.color, stage.face);
+      }
       visualEl.style.transform = stage.scale;
 
       document.getElementById("stageLabel").textContent = stage.stageLabel;
       document.getElementById("stageTitle").textContent = stage.title;
       document.getElementById("stageDialogue").textContent = stage.dialogue;
-      document.getElementById("statusBar").textContent = "選択中：" + chosenNames.length + "品 ／ 満腹度：" + totalPoint + "pt";
+      document.getElementById("statusBar").textContent = "選択中：" + chosenNames.length + "品 ／ 満腹度：" + totalPoint + "pt（スイーツ：" + sweetCount + "品）";
 
       if (chosenNames.length === 0) {
         document.getElementById("selectedList").textContent = "まだ何も入っていません";

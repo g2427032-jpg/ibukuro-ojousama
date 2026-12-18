@@ -383,16 +383,7 @@
       }
     ];
 
-    // ★スイーツ系が2個以上選ばれたときの専用反応（img: "ファイル名.png" で差し替え可）
-    const SWEET_REACTION = {
-      stageLabel: "甘党注意報：スイーツラッシュ！",
-      title: "「ご主人〜！甘いものがたくさんだい〜！」",
-      color: "#ffc6ff",
-      img: "",
-      scale: "scale(1.08)",
-      face: "sweat",
-      dialogue: "ご主人、スイーツだらけで糖分がすごいことになってるい〜！幸せだけど、胃もたれしないかちょっとドキドキするい〜！"
-    };
+   
 
     const selectedIds = new Set();
 
@@ -447,10 +438,8 @@
         }
       }
 
-      // スイーツ系が2個以上選ばれた場合はスイーツ反応を優先
-      if (sweetCount >= 2) {
-        stage = SWEET_REACTION;
-      }
+     
+    
 
       const visualEl = document.getElementById("stomachSvg");
       if (stage.img) {
@@ -463,7 +452,7 @@
       document.getElementById("stageLabel").textContent = stage.stageLabel;
       document.getElementById("stageTitle").textContent = stage.title;
       document.getElementById("stageDialogue").textContent = stage.dialogue;
-      document.getElementById("statusBar").textContent = "選択中：" + chosenNames.length + "品 ／ 満腹度：" + totalPoint + "pt（スイーツ：" + sweetCount + "品）";
+      document.getElementById("statusBar").textContent = "選択中：" + chosenNames.length + "品 ／ 満腹度：" + totalPoint + "pt）";
 
       if (chosenNames.length === 0) {
         document.getElementById("selectedList").textContent = "まだ何も入っていません";
